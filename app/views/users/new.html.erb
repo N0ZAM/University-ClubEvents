@@ -1,0 +1,11 @@
+<h1>Create your ClubEvents account</h1>
+<%= form_with model: @user, url: signup_path do |form| %>
+  <% if @user.errors.any? %><div class="error-panel"><%= @user.errors.full_messages.to_sentence %></div><% end %>
+  <div class="field"><%= form.label :name %><%= form.text_field :name, required: true %></div>
+  <div class="field"><%= form.label :email %><%= form.email_field :email, required: true %></div>
+  <div class="field"><%= form.label :password %><%= form.password_field :password, required: true, minlength: 8 %></div>
+  <div class="field"><%= form.label :password_confirmation %><%= form.password_field :password_confirmation, required: true %></div>
+  <div class="field"><%= form.label :role %><%= form.select :role, User.roles.keys.map { |role| [role.titleize, role] }, {}, required: true %></div>
+  <%= form.submit "Sign up", class: "button" %>
+<% end %>
+<p class="muted">For a real deployment, restrict Organizer account creation to authorized club staff.</p>

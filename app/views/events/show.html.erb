@@ -1,0 +1,24 @@
+<p><%= link_to "← All events", events_path %></p>
+<h1><%= @event.title %></h1>
+<p><strong>Description:</strong> <%= @event.description %></p>
+<p><strong>Location:</strong> <%= @event.location %></p>
+<p><strong>Date:</strong> <%= l(@event.starts_at, format: :long) %></p>
+<p><strong>Organizer:</strong> <%= @event.organizer.name %></p>
+<p><strong>Available places:</strong> <%= [@event.capacity - @event.registrations.count, 0].max %> / <%= @event.capacity %></p>
+<p><strong>Registration:</strong> <%= @event.registration_open? ? "Open" : "Closed" %></p>
+
+<% if current_user.student? %>
+  <%= turbo_frame_tag dom_id(@event, :registration) do %>
+    <%= render "registrations/status", event: @event, registration: @registration %>
+  <% end %>
+<% end %>
+
+<% if current_user == @event.organizer %>
+  <div class="actions">
+    <%= link_to "Edit", edit_event_path(@event), class: "button secondary" %>
+    <%= link_to "View attendee list", attendees_event_path(@event), class: "button" %>
+    <%= button_to(@event.registration_open? ? "Close registration" : "Open registration",
+                  toggle_registration_event_path(@event), method: :patch, class: "button secondary") %>
+    <%= button_to "Delete event", @event, method: :delete, data: { turbo_confirm: "Delete this event?" }, class: "danger-button" %>
+  </div>
+<% end %>

@@ -1,0 +1,9 @@
+#!/usr/bin/env ruby
+require "fileutils"
+APP_ROOT = File.expand_path("..", __dir__)
+Dir.chdir(APP_ROOT) do
+  puts "Installing dependencies..."
+  system("bundle check") || system("bundle install") || abort("Bundle install failed.")
+  puts "Preparing database..."
+  system("bin/rails db:prepare") || abort("Database preparation failed.")
+end

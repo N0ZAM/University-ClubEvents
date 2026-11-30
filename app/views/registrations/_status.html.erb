@@ -1,0 +1,10 @@
+<% if registration.present? %>
+  <p class="success-text">You are registered for this event.</p>
+  <%= button_to "Cancel registration", event_registration_path(event, registration), method: :delete, class: "button secondary" %>
+<% elsif !event.registration_open? %>
+  <p>Registration is closed for this event.</p>
+<% elsif event.full? %>
+  <p>This event is full.</p>
+<% else %>
+  <%= button_to "Register for event", event_registrations_path(event), method: :post, class: "button" %>
+<% end %>

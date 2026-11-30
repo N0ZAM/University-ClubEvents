@@ -1,0 +1,12 @@
+<p><%= link_to "← Back to event", @event %></p>
+<h1>Attendees: <%= @event.title %></h1>
+<p><%= @registrations.count %> registered / <%= @event.capacity %> capacity</p>
+<table>
+  <thead><tr><th>#</th><th>Student name</th><th>Email</th><th>Registered at</th></tr></thead>
+  <tbody>
+    <% @registrations.each_with_index do |registration, index| %>
+      <tr><td><%= index + 1 %></td><td><%= registration.user.name %></td><td><%= registration.user.email %></td><td><%= l(registration.created_at, format: :short) %></td></tr>
+    <% end %>
+  </tbody>
+</table>
+<% if @registrations.empty? %><p>No students have registered yet.</p><% end %>

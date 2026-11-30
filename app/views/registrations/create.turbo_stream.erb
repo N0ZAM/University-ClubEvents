@@ -1,0 +1,5 @@
+<%= turbo_stream.replace dom_id(@event, :registration) do %>
+  <%= turbo_frame_tag dom_id(@event, :registration) do %>
+    <%= render "registrations/status", event: @event, registration: @event.registrations.find_by(user: current_user) %>
+  <% end %>
+<% end %>

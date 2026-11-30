@@ -1,0 +1,19 @@
+<div class="page-heading">
+  <div><h1>Upcoming club events</h1><p>Discover events hosted by university clubs.</p></div>
+  <% if current_user.organizer? %><%= link_to "Create event", new_event_path, class: "button" %><% end %>
+</div>
+<% if @events.any? %>
+  <div class="event-grid">
+    <% @events.each do |event| %>
+      <article class="event-card">
+        <h2><%= link_to event.title, event %></h2>
+        <p><strong>When:</strong> <%= l(event.starts_at, format: :long) %></p>
+        <p><strong>Where:</strong> <%= event.location %></p>
+        <p><%= truncate(event.description, length: 140) %></p>
+        <p class="muted">Hosted by <%= event.organizer.name %></p>
+      </article>
+    <% end %>
+  </div>
+<% else %>
+  <p>No upcoming events yet.</p>
+<% end %>
